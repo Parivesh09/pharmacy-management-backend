@@ -76,13 +76,16 @@ module.exports = {
     contentSecurityPolicy: {
       directives: {
         defaultSrc: ["'self'"],
-        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
-        fontSrc: ["'self'", "https://fonts.gstatic.com"],
-        imgSrc: ["'self'", "data:", "https:"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com", "'unsafe-hashes'"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+        imgSrc: ["'self'", "data:", "https:", "blob:"],
         scriptSrc: ["'self'"],
-        connectSrc: ["'self'"],
+        connectSrc: ["'self'", "https:"],
         frameSrc: ["'none'"],
         objectSrc: ["'none'"],
+        baseUri: ["'self'"],
+        formAction: ["'self'"],
+        frameAncestors: ["'none'"],
         upgradeInsecureRequests: []
       }
     },
@@ -91,7 +94,7 @@ module.exports = {
       includeSubDomains: true,
       preload: true
     },
-    permissionsPolicy: 'geolocation=(), microphone=(), camera=()'
+    permissionsPolicy: 'geolocation=(), microphone=(), camera=(), fullscreen=()'
   },
 
   validation: {
