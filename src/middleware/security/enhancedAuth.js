@@ -213,6 +213,14 @@ const logout = (req, res) => {
       }
     }
 
+    const isProduction = process.env.NODE_ENV === "production";
+    res.clearCookie("refreshToken", {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "strict" : "lax",
+      path: "/pharmacy/auth",
+    });
+
     res.json({
       success: true,
       message: "Logged out successfully"

@@ -344,14 +344,16 @@ const login = async (req, res) => {
       currentCompany: userCompanies.find((company) => company.isPrimary === true),
     };
 
-    if (process.env.NODE_ENV === "production") {
-      res.cookie("refreshToken", refreshToken, {
-        httpOnly: true,
-        secure: true,
-        sameSite: "strict",
-        maxAge: securityConfig.jwt.refreshTokenExpiry * 1000,
-      });
-    }
+    const isProduction = process.env.NODE_ENV === "production";
+    const cookieOptions = {
+      httpOnly: true,
+      secure: isProduction,
+      sameSite: isProduction ? "strict" : "lax",
+      maxAge: securityConfig.jwt.refreshTokenExpiry * 1000,
+      path: "/pharmacy/auth",
+    };
+
+    res.cookie("refreshToken", refreshToken, cookieOptions);
 
     res.status(200).json({
       success: true,
@@ -359,8 +361,6 @@ const login = async (req, res) => {
       data: {
         user: userResponse,
         accessToken,
-        refreshToken:
-          process.env.NODE_ENV === "production" ? undefined : refreshToken,
         expiresIn: securityConfig.jwt.accessTokenExpiry,
       },
     });
